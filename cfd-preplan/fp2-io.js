@@ -221,6 +221,7 @@
         id: id,
         x1: tx(w.startX), y1: ty(w.startY),
         x2: tx(w.endX), y2: ty(w.endY),
+        thickness: 0.5,
         height_ft: num(w.height) || null
       });
     });
