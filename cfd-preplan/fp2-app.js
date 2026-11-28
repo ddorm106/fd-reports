@@ -47,9 +47,8 @@
   };
   try {
     var savedArch = JSON.parse(localStorage.getItem('fp2Arch') || 'null');
-    if (savedArch && savedArch.thicknessFt > 0) {
-      state.arch.thicknessFt = Math.abs(savedArch.thicknessFt - 8 / 12) < 0.02 ? 0.5 : savedArch.thicknessFt;
-    }
+    // A thickness the operator picked stays picked.
+    if (savedArch && savedArch.thicknessFt > 0) state.arch.thicknessFt = savedArch.thicknessFt;
     if (savedArch && (savedArch.align === 'left' || savedArch.align === 'right' || savedArch.align === 'center')) {
       state.arch.align = savedArch.align;
     }
@@ -1995,13 +1994,13 @@
       body.appendChild(straighten);
 
       var len = G.pxToFeet(G.dist(el.x1, el.y1, el.x2, el.y2), scale);
-      sub = G.formatFeet(len) + ' · ' + Math.round((el.thickness || 0.5) * 12) + '" thick';
+      sub = G.formatFeet(len) + ' · ' + Math.round((el.thickness || 8 / 12) * 12) + '" thick';
       var thickRow = document.createElement('div');
       thickRow.className = 'row';
       [4, 6, 8, 12].forEach(function (inches) {
         var b = document.createElement('button');
         b.type = 'button';
-        b.className = 'fp-tbtn sm' + (Math.round((el.thickness || 0.5) * 12) === inches ? ' on' : '');
+        b.className = 'fp-tbtn sm' + (Math.round((el.thickness || 8 / 12) * 12) === inches ? ' on' : '');
         b.textContent = inches + '"';
         b.addEventListener('click', function () {
           doc.pushUndo();

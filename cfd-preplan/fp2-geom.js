@@ -873,15 +873,18 @@
 
   /* ------------------------------------------------- architectural walls
    *
-   * A wall is a thick body, not a stroke. `thickness` is in feet. A wall with
-   * no thickness uses 6 inches, the same drawing default DivisionScan writes
-   * on the DXF faces. That is not a LiDAR measurement. Corners miter. */
+   * A wall is a thick body, not a stroke. `thickness` is in feet. New walls
+   * and scan imports are written at 6 inches, the DivisionScan DXF face (a
+   * drawing default, not a LiDAR measurement). Walls saved before the field
+   * existed keep the old 8px body (4px each side) so a saved plan does not
+   * change width under them. Corners miter. */
 
   function wallHalfPx(w, scale) {
     var s = scale > 0 ? scale : 12;
-    var thick = 0.5;
-    if (w && typeof w.thickness === 'number' && isFinite(w.thickness) && w.thickness > 0) thick = w.thickness;
-    return Math.max(1.25, (thick * s) / 2);
+    if (w && typeof w.thickness === 'number' && isFinite(w.thickness) && w.thickness > 0) {
+      return Math.max(1.25, (w.thickness * s) / 2);
+    }
+    return 4;
   }
 
   /* Shift a polyline off the line the operator clicked, so that line can be
