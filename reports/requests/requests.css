@@ -161,6 +161,7 @@
 
 @media screen {
     .rq-intro, .rq-help { color: var(--cfd-text-dim, #a3a8b0); }
+    .rq-intro, .rq-help, .rq-note, .rq-to, .rq-picked details p, .rq-check span { max-width: 90ch; }
     .rq-help a, .rq-note a, .rq-picked summary, .rq-picked .a a { color: var(--cfd-gold, #FFA466); }
 
     /* Check out / Return mode cards */
@@ -376,4 +377,14 @@
         color: var(--cfd-text-dim, #a3a8b0);
     }
     .rq-to b { color: #fff; }
+
+    @media (min-width: 721px) {
+        .rq-modes { max-width: 760px; }
+        .rq-chips.cards { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+        .rq-classes { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    }
+    @media (min-width: 900px) {
+        .rq-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; align-items: start; }
+        .rq-count, .rq-empty { grid-column: 1 / -1; }
+    }
 }

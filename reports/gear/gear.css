@@ -175,6 +175,7 @@
         color: var(--cfd-on-accent, #0a0c0f);
     }
     .gi-map-title, .gi-fig figcaption, .gi-map-help { color: var(--cfd-text-dim, #a3a8b0); }
+    .gi-map-help, .gi-alert, .gi-notify, .gi-redtag .n { max-width: 90ch; }
 
     /* Drawings MUST stay on white so black-line diagrams remain readable */
     .gi-view {
@@ -234,5 +235,13 @@
         background: rgba(76,194,110,0.14);
         border-color: rgba(76,194,110,0.45);
         color: #b9f0c8;
+    }
+
+    @media (min-width: 721px) {
+        .gi-cond { max-width: 960px; }
+        .gi-views.n2 { grid-template-columns: repeat(2, minmax(0, 320px)); }
+    }
+    @media (min-width: 1100px) {
+        .gi-pins { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 10px; }
     }
 }
