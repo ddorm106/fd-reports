@@ -486,6 +486,23 @@
 
     </div>
 
+    <!-- RESOURCES, OFFICERS ONLY (David 2026-12-28: "add the pdf packages to resources on the website, for officers to reference").
+         The packages themselves stay in the 2027 Training Book behind the login; this is only the way in. Shown to those the
+         Officer Assigned list lets in (officers by rank, and Eng. Traxler): the same answer reveals both. -->
+    <div id="officerResources" hidden style="display:none">
+    <div class="section-label">Resources</div>
+    <div class="grid fill">
+        <div class="card">
+            <span class="card-status instructor">Officers</span>
+            <h3>📂 2027 Drill Packages (PDF)</h3>
+            <p>Every drill, driver and officer package for the year as a PDF: lesson plan, crew drill sheet and grading matrix. Pick a month, then the PDF button on the drill.</p>
+            <ul class="card-chips"><li><a href="/training-2027/month-01.html" style="color:inherit;text-decoration:none">January</a></li><li><a href="/training-2027/month-02.html" style="color:inherit;text-decoration:none">February</a></li><li><a href="/training-2027/month-03.html" style="color:inherit;text-decoration:none">March</a></li><li><a href="/training-2027/month-04.html" style="color:inherit;text-decoration:none">April</a></li><li><a href="/training-2027/month-05.html" style="color:inherit;text-decoration:none">May</a></li><li><a href="/training-2027/month-06.html" style="color:inherit;text-decoration:none">June</a></li><li><a href="/training-2027/month-07.html" style="color:inherit;text-decoration:none">July</a></li><li><a href="/training-2027/month-08.html" style="color:inherit;text-decoration:none">August</a></li><li><a href="/training-2027/month-09.html" style="color:inherit;text-decoration:none">September</a></li><li><a href="/training-2027/month-10.html" style="color:inherit;text-decoration:none">October</a></li><li><a href="/training-2027/month-11.html" style="color:inherit;text-decoration:none">November</a></li><li><a href="/training-2027/month-12.html" style="color:inherit;text-decoration:none">December</a></li></ul>
+            <p style="margin-top:12px"><a href="/training-2027/pdf/CFD-2027-Training-Calendar.pdf" style="color:var(--cfd-gold)">Year calendar</a> &nbsp;&middot;&nbsp; <a href="/training-2027/pdf/CFD-2027-Training-Year-Plan.pdf" style="color:var(--cfd-gold)">Year plan</a> &nbsp;&middot;&nbsp; <a href="/training-2027/pdf/CFD-2027-PrePlan-Schedule.pdf" style="color:var(--cfd-gold)">Pre-plan schedule</a></p>
+            <a href="/training-2027/" class="card-link">Open the Training Book <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+    </div>
+    </div>
+
     <!-- TRAINING MAGAZINE ARCHIVED (David 2026-12-28: "arcive training magazine, we may bring it back, but they were never used").
          The section is only hidden; the /magazine/ pages are still in the repo. To bring it back, take the wrapper's hidden and style off. -->
     <div id="magazineArchived" hidden style="display:none">
@@ -548,9 +565,9 @@
 })();
 /* the Officer Assigned card: only for those the list lets add (officers, and Eng. Traxler) */
 (function () {
-  var c = document.getElementById('officerCard'); if (!c || !window.fetch) return;
+  var c = document.getElementById('officerCard'), res = document.getElementById('officerResources'); if (!c || !window.fetch) return;
   fetch('/centerville-map/api/officer/me', { credentials: 'include', cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (me) { if (me && me.may) c.hidden = false; }).catch(function () {});
+    .then(function (me) { if (me && me.may) { c.hidden = false; if (res) { res.hidden = false; res.style.display = ''; } } }).catch(function () {});
 })();
 </script>
 </body>
