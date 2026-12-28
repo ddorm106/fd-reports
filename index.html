@@ -9,6 +9,20 @@
     <title>Centerville FD — Training Division</title>
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" sizes="180x180" href="/patch.png">
+    <script>
+    /* THE WHOLE PAGE TAKES THE MONTH'S COLOR (David 2026-12-28: "does the color change with the months ... can we make that
+       change too"): the accent, the header band, the section lines and the buttons follow the month's scheme in
+       training-2027.json (the same one the bulletins and classes use). Last visit's colors are put on at once, before the
+       page draws, so it does not flash orange first; orange stays the fallback when there is no plan month. */
+    window.cfdMonthColors = function (c, keep) {
+      if (!c || !/^#[0-9a-f]{6}$/i.test(c.a || '')) return;
+      var rgb = function (h) { var n = parseInt(h.slice(1), 16); return ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255); }, r = document.documentElement.style, hl = /^#[0-9a-f]{6}$/i.test(c.hl || '') ? c.hl : c.a;
+      r.setProperty('--cfd-red', c.a); r.setProperty('--cfd-red-glow', 'rgba(' + rgb(c.a) + ',0.30)'); r.setProperty('--cfd-gold', hl); r.setProperty('--cfd-gold-dim', 'rgba(' + rgb(hl) + ',0.14)');
+      if (c.deep) r.setProperty('--hd-deep', c.deep); if (c.ad) r.setProperty('--hd-ad', c.ad);
+      if (keep) try { localStorage.setItem('cfd_month_colors', JSON.stringify({ m: keep, c: { a: c.a, ad: c.ad, deep: c.deep, hl: c.hl } })); } catch (e) {}
+    };
+    try { var mc = JSON.parse(localStorage.getItem('cfd_month_colors') || 'null'), nowM = new Date().getFullYear() + '-' + (new Date().getMonth() + 1); if (mc && mc.m === nowM) window.cfdMonthColors(mc.c); } catch (e) {}
+    </script>
     <style>
         :root {
             --cfd-dark: #0c0e11;
@@ -38,7 +52,7 @@
 
         /* ── HERO (2027 look: one band, patch left) ── */
         .hero { max-width: 1100px; width: calc(100% - 40px); margin: 18px auto 0; display: flex; align-items: center; gap: 22px; padding: 24px 28px;
-            background: linear-gradient(120deg, #2A1206 0%, #B94A0C 55%, #F26A1B 100%); border-radius: 14px; border: 1px solid var(--cfd-border); }
+            background: linear-gradient(120deg, var(--hd-deep, #2A1206) 0%, var(--hd-ad, #B94A0C) 55%, var(--cfd-red) 100%); border-radius: 14px; border: 1px solid var(--cfd-border); }
         .hero-patch { width: 118px; height: 118px; object-fit: contain; flex: none; filter: drop-shadow(0 4px 14px rgba(0,0,0,.45)); }
         .hero-k { font-size: .74rem; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,.82); font-weight: bold; margin-bottom: 6px; }
         .hero h1 { font-weight: 800; font-size: 2.3rem; letter-spacing: 1px; text-transform: uppercase; line-height: 1.08; color: #fff; }
@@ -102,6 +116,11 @@
             color: var(--cfd-gold);
         }
         .card.wide { grid-column: span 2; }
+        /* a row whose cards FILL it (David 2026-12-28, the Career Portal row: "fill this to match the other stuff"): the wide
+           card takes what the others leave, the whole row when it is alone (the officer cards are hidden for most people) */
+        .grid.fill { display: flex; flex-wrap: wrap; }
+        .grid.fill > .card { flex: 1 1 310px; }
+        .grid.fill > .card.wide { flex: 2 1 480px; }
         .card-status.draft {
             background: rgba(196,30,58,0.12);
             color: var(--cfd-red);
@@ -279,7 +298,7 @@
     <script src="https://career.fdtraining.org/safety/embed.js" defer></script>
 
     <div class="section-label">Career Portal</div>
-    <div class="grid">
+    <div class="grid fill">
 
         <div class="card wide">
             <span class="card-status active">Live</span>
@@ -296,6 +315,15 @@
             <h3>📢 Message Board &mdash; TV &amp; Map</h3>
             <p>Post a notice, training, event or urgent message. It scrolls across the station TV and every map screen.</p>
             <a href="/centerville-map/board" class="card-link">Post a message <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <!-- OFFICER ASSIGNED (David 2026-12-28: "add a section to the fdtraining.org ... me, redd, and traxler can add to the list
+             under their login"). Hidden until the list says this person may add (the three shift officers). -->
+        <div class="card" id="officerCard" hidden>
+            <span class="card-status instructor">Shift officers</span>
+            <h3>📋 Officer Assigned &mdash; Station TV</h3>
+            <p>Add anything else you are assigning the crew today. It shows on the station TV under Today's Training.</p>
+            <a href="/centerville-map/officer-list" class="card-link">Add to today's list <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
 
     </div>
@@ -496,6 +524,7 @@
     for (var i = 0; i < d.months.length; i++) if (d.months[i].start <= today) m = d.months[i];
     if (today > d.months[d.months.length - 1].due) return;            /* the year is over: show nothing rather than an old month */
     for (var k in m.colors) box.style.setProperty('--' + k, m.colors[k]);
+    if (window.cfdMonthColors) window.cfdMonthColors(m.colors, now.getFullYear() + '-' + (now.getMonth() + 1));
     var hours = 0; m.drills.forEach(function (x) { hours += parseFloat(x.tag.split(', ')[1]) || 0; });
     var h = '<div class="tm-top"><div class="tm-t"><div class="tm-k">' + esc(m.name) + ' ' + d.year + (soon ? ' &bull; starts ' + esc(nice(m.start)) : '') + '</div><h2>' + esc(m.theme) + '</h2><div class="tm-tag">' + esc(m.tagline) + '</div></div><div class="tm-big">' + ('0' + m.month).slice(-2) + '</div></div>'
       + '<div class="tm-stats"><div><b>' + m.drills.length + '</b><span>Drills</span></div><div><b>' + hours + ' h</b><span>Drill hours</span></div><div><b>' + esc(nice(m.start)) + '</b><span>Opens</span></div><div><b>' + esc(nice(m.due)) + '</b><span>Everything due</span></div></div>'
@@ -509,6 +538,12 @@
 (function () {
   var c = document.getElementById('boardCard'); if (!c || !window.fetch) return;
   fetch('/centerville-map/api/board/me', { credentials: 'include', cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (me) { if (me && me.may) c.hidden = false; }).catch(function () {});
+})();
+/* the Officer Assigned card: only for those the list lets add (the three shift officers) */
+(function () {
+  var c = document.getElementById('officerCard'); if (!c || !window.fetch) return;
+  fetch('/centerville-map/api/officer/me', { credentials: 'include', cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
     .then(function (me) { if (me && me.may) c.hidden = false; }).catch(function () {});
 })();
 </script>
