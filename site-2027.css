@@ -252,7 +252,7 @@
         color: var(--cfd-text-dim);
         background: var(--cfd-slate);
         pointer-events: none;
-        opacity: 0.6;
+        opacity: 0.85;
     }
     .card-link svg {
         width: 14px;
