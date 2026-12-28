@@ -113,3 +113,126 @@
     .gi-tool span { padding: 5px 10px 5px 6px; font-size: .78rem; }
     .gi-summary b { font-size: 1.15rem; }
 }
+
+@media screen {
+    /* Item status tags & cards */
+    .gi-item .rp-card-head .tag {
+        background: rgba(255,255,255,0.08);
+        color: #c2c7cf;
+    }
+    .gi-item .rp-card-head .tag.ok { background: rgba(76,194,110,0.18); color: var(--cfd-accent-green, #4cc26e); }
+    .gi-item .rp-card-head .tag.warn { background: rgba(240,180,41,0.18); color: var(--cfd-accent-amber, #f0b429); }
+    .gi-item .rp-card-head .tag.oos { background: var(--r-u); color: #fff; }
+    .gi-item .rp-card-head .tag.na { background: rgba(255,255,255,0.05); color: var(--cfd-text-dim, #a3a8b0); }
+    .gi-item.oos {
+        border-color: rgba(255,123,123,0.75);
+        border-top-color: var(--r-u);
+        box-shadow: 0 0 0 2px rgba(198,40,40,0.28);
+    }
+    .gi-ni { color: var(--cfd-text-dim, #a3a8b0); }
+    .gi-ni input { accent-color: var(--cfd-red, #F26A1B); }
+
+    /* Condition buttons */
+    .gi-cond label > span {
+        background: var(--cfd-slate, #1d2127);
+        border-color: var(--cfd-border-strong, #3b424d);
+        color: #c2c7cf;
+    }
+    .gi-cond label > span:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
+    .gi-cond input[value="Serviceable"]:checked + span { background: var(--r-s); border-color: var(--r-s); color: #fff; }
+    .gi-cond input[value="Needs cleaning"]:checked + span { background: var(--r-ee); border-color: var(--r-ee); color: #fff; }
+    .gi-cond input[value="Needs repair"]:checked + span,
+    .gi-cond input[value="Retire"]:checked + span { background: var(--r-u); border-color: var(--r-u); color: #fff; }
+
+    /* Alerts & red tag */
+    .gi-alert.age {
+        background: rgba(240,180,41,0.14);
+        border-color: rgba(240,180,41,0.45);
+        color: #ffe39b;
+    }
+    .gi-redtag {
+        background: rgba(198,40,40,0.14);
+        border-color: #ff7b7b;
+    }
+    .gi-redtag .t { color: #ff8a8a; }
+    .gi-redtag .n { color: #ffc2c2; }
+    .gi-redtag textarea {
+        background: #12151a;
+        border-color: rgba(255,123,123,0.6);
+        color: var(--cfd-text, #f4f4f2);
+    }
+    .gi-redtag textarea::placeholder { color: #8e95a0; opacity: 1; }
+
+    /* Damage map tools */
+    .gi-tool span {
+        background: var(--cfd-slate, #1d2127);
+        border-color: var(--cfd-border-strong, #3b424d);
+        color: #c2c7cf;
+    }
+    .gi-tool input:checked + span {
+        background: var(--cfd-red, #F26A1B);
+        border-color: var(--cfd-red, #F26A1B);
+        color: var(--cfd-on-accent, #0a0c0f);
+    }
+    .gi-map-title, .gi-fig figcaption, .gi-map-help { color: var(--cfd-text-dim, #a3a8b0); }
+
+    /* Drawings MUST stay on white so black-line diagrams remain readable */
+    .gi-view {
+        background: #fff;
+        border: 1.5px solid var(--cfd-border-strong, #3b424d);
+    }
+    /* Pin badges MUST stay dark fill + white text (var(--text) is light in dark mode!) */
+    .gi-pin b, .gi-pinicon b {
+        background: #12151a;
+        color: #fff;
+        border-color: #fff;
+    }
+
+    /* Pin rows */
+    .gi-pinrow {
+        background: #12151a;
+        border-color: var(--cfd-border, #2b3038);
+    }
+    .gi-pinhead select, .gi-pinbody > input {
+        background: var(--cfd-slate, #1d2127);
+        border-color: var(--cfd-border-strong, #3b424d);
+        color: var(--cfd-text, #f4f4f2);
+    }
+    .gi-pinbody > input::placeholder { color: #8e95a0; opacity: 1; }
+    .gi-pinwhere { color: var(--cfd-text-dim, #a3a8b0); }
+    .gi-pindel {
+        background: var(--cfd-slate, #1d2127);
+        border-color: var(--cfd-border-strong, #3b424d);
+        color: #ff8a8a;
+    }
+
+    /* Photos */
+    .gi-photo {
+        background: var(--cfd-slate, #1d2127);
+        border-color: var(--cfd-border-strong, #3b424d);
+    }
+    .gi-photo .busy { color: var(--cfd-text-dim, #a3a8b0); }
+
+    /* Summary & notify box */
+    .gi-summary div {
+        background: #12151a;
+        border-color: var(--cfd-border, #2b3038);
+    }
+    .gi-summary b {
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 800;
+        color: #fff;
+    }
+    .gi-summary span { color: var(--cfd-text-dim, #a3a8b0); }
+    .gi-summary .oos b { color: #ff8a8a; }
+    .gi-notify {
+        background: rgba(198,40,40,0.16);
+        border-color: rgba(255,123,123,0.55);
+        color: #ffc2c2;
+    }
+    .gi-notify.quiet {
+        background: rgba(76,194,110,0.14);
+        border-color: rgba(76,194,110,0.45);
+        color: #b9f0c8;
+    }
+}
