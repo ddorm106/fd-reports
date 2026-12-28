@@ -1,5 +1,5 @@
 // sw.js - Service Worker for Centerville FD Reports & Training
-// Version: 1.24 (keep this line and CACHE_NAME below in step) — 1.24: shared site-2027.css/js, hub & form pages in 2027 look; 1.23: Career Portal row fills, Officer Assigned card; 1.22: homepage in the 2027 look, This Month's Training block; 1.21: Message Board card (Sergeant +); 1.20: Peach nav bar sits over the card, not the viewport; ISO pill lifted clear
+// Version: 1.25 (keep this line and CACHE_NAME below in step) — 1.25: magazine archived, Career Portal row stacked full width; 1.24: shared site-2027.css/js, hub & form pages in 2027 look; 1.23: Career Portal row fills, Officer Assigned card; 1.22: homepage in the 2027 look, This Month's Training block; 1.21: Message Board card (Sergeant +); 1.20: Peach nav bar sits over the card, not the viewport; ISO pill lifted clear
 // inspections and training sheets file their PDF into the member's Career Portal documents
 // (reports/portal-file.js). 1.14: boot drawings on the
 // gear inspection (outside/front/heel/sole); tile detail moved to chips so iOS Safari stops
@@ -12,7 +12,7 @@
 // Request, Aerial Operator monthly evaluation. 1.8: one login; Career Portal on top.
 
 // Cache name - change version number to force update
-const CACHE_NAME = 'centerville-fd-v1.24';
+const CACHE_NAME = 'centerville-fd-v1.25';
 
 // Files to cache for offline use
 const FILES_TO_CACHE = [
