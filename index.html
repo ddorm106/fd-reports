@@ -119,8 +119,10 @@
         /* a row whose cards FILL it (David 2026-12-28, the Career Portal row: "fill this to match the other stuff"): the wide
            card takes what the others leave, the whole row when it is alone (the officer cards are hidden for most people) */
         .grid.fill { display: flex; flex-wrap: wrap; }
-        .grid.fill > .card { flex: 1 1 310px; }
-        .grid.fill > .card.wide { flex: 2 1 480px; }
+        /* David 2026-12-28 (later): each card in this row runs the full width, stacked: Career Portal, Officer Assigned, Message Board */
+        .grid.fill > .card { flex: 1 1 100%; }
+        .grid.fill > #officerCard { order: 2; }
+        .grid.fill > #boardCard { order: 3; }
         .card-status.draft {
             background: rgba(196,30,58,0.12);
             color: var(--cfd-red);
@@ -318,9 +320,9 @@
         </div>
 
         <!-- OFFICER ASSIGNED (David 2026-12-28: "add a section to the fdtraining.org ... me, redd, and traxler can add to the list
-             under their login"). Hidden until the list says this person may add (the three shift officers). -->
+             under their login"). Hidden until the list says this person may add (officers, and Eng. Traxler). -->
         <div class="card" id="officerCard" hidden>
-            <span class="card-status instructor">Shift officers</span>
+            <span class="card-status instructor">Officers</span>
             <h3>📋 Officer Assigned &mdash; Station TV</h3>
             <p>Add anything else you are assigning the crew today. It shows on the station TV under Today's Training.</p>
             <a href="/centerville-map/officer-list" class="card-link">Add to today's list <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
@@ -484,6 +486,9 @@
 
     </div>
 
+    <!-- TRAINING MAGAZINE ARCHIVED (David 2026-12-28: "arcive training magazine, we may bring it back, but they were never used").
+         The section is only hidden; the /magazine/ pages are still in the repo. To bring it back, take the wrapper's hidden and style off. -->
+    <div id="magazineArchived" hidden style="display:none">
     <div class="section-label">Resources</div>
     <div class="grid">
 
@@ -503,6 +508,7 @@
     </div>
 </div>
 
+    </div>
     </div>
 
 </main>
@@ -540,7 +546,7 @@
   fetch('/centerville-map/api/board/me', { credentials: 'include', cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
     .then(function (me) { if (me && me.may) c.hidden = false; }).catch(function () {});
 })();
-/* the Officer Assigned card: only for those the list lets add (the three shift officers) */
+/* the Officer Assigned card: only for those the list lets add (officers, and Eng. Traxler) */
 (function () {
   var c = document.getElementById('officerCard'); if (!c || !window.fetch) return;
   fetch('/centerville-map/api/officer/me', { credentials: 'include', cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
