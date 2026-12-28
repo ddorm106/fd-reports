@@ -44,6 +44,20 @@ body { background: var(--pp-bg) !important; }
   margin: 0 auto !important;
   padding: 0 16px 120px !important;
 }
+/* Fill a wide screen (Dorman 12/28/2026): the page grows with the window up to
+   1800px and the fields go three across. Screen only; phone, iPad and the PDF
+   are unchanged. */
+@media screen and (min-width: 1300px) {
+  .container, .page-wrapper { max-width: min(1800px, calc(100vw - 28px)) !important; }
+  /* the Next button is width:100% beside the Home button; on a wide page that ran it off the screen */
+  .nav-buttons { padding-right: 250px !important; }   /* clears the ISO pill pinned bottom right */
+  .nav-buttons .pp-next { width: 0 !important; flex: 1 1 0% !important; min-width: 0; max-width: none !important; }
+}
+@media screen and (min-width: 1500px) {
+  /* as many equal columns as the row has fields, so a two-field row still fills the line */
+  .form-row { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important; }
+  .form-row.pp-wide, .form-row:has(textarea) { grid-template-columns: 1fr !important; }
+}
 
 /* ---- section = card ---------------------------------------------------- */
 .preplan-section {
